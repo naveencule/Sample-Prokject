@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="KayalCove Resort Blog - Alapuzha's Premium Beach Resort" />
+  <meta name="author" content="Laralink" />
+  <!-- Favicon -->
+  <link rel="icon" href="assets/img/favicon.png" />
+  <!-- All CSS Files -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/css/slick.min.css" />
+  <link rel="stylesheet" href="assets/css/aos.min.css" />
+  <link rel="stylesheet" href="assets/css/datepicker.css" />
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css" />
+  <link rel="stylesheet" href="assets/css/lightgallery.min.css" />
+  <link rel="stylesheet" href="assets/css/odometer.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <title>KayalCove Blog</title>
+  <style>
+    /* Blog posts grid styling */
+    .cs_posts_grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 30px;
+    }
+    .cs_post.cs_style_1 {
+      flex: 0 0 calc(33.333% - 26.66px); /* 3 per row with gap */
+      box-sizing: border-box;
+      margin-bottom: 0;
+    }
+    .cs_post_thumbnail img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .cs_post_content p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      color: #555;
+    }
+    .cs_post_title {
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      color: #49c4d4;
+      text-decoration: underline;
+    }
+    .cs_post_title:hover {
+      color: #257a8a;
+    }
+    .cs_avatar {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+    }
+    .cs_avatar_icon img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .cs_avatar_info {
+      margin-left: 10px;
+    }
+    .cs_avatar_title {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .cs_avatar_info p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #777;
+    }
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1050;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 2rem;
+      max-width: 600px;
+      border-radius: 8px;
+      text-align: left;
+      overflow-y: auto;
+      max-height: 80vh;
+      position: relative;
+    }
+    .modal-content h2 {
+      margin-top: 0;
+      color: #49c4d4;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: #333;
+      cursor: pointer;
+    }
+    /* Responsive */
+    @media (max-width: 992px) {
+      .cs_post.cs_style_1 {
+        flex: 0 0 calc(50% - 20px); /* 2 per row */
+      }
+    }
+    @media (max-width: 576px) {
+      .cs_post.cs_style_1 {
+        flex: 0 0 100%; /* 1 per row */
+      }
+    }
+    a:hover {
+      color: #49c4d4;
+    }
+  </style>
+</head>
+<body>
+  <!-- Start Preloader -->
+  <div class="cs_preloader cs_center">
+    <div class="cs_preloader_in cs_center_column text-center">
+      <img src="assets/image/logo.png" alt="KayalCove Logo" style="width:300px; height:auto; filter: brightness(1.3) contrast(1.2) saturate(1.3)" />
+      <h3 class="cs_loading_text cs_fs_24 text-uppercase mb-0" style="color: #49c4d4; margin-top: 15px">Loading...</h3>
+    </div>
+  </div>
+  <!-- End Preloader -->
+
+  <!-- Header Section (unchanged) -->
+  <header class="cs_site_header cs_style_1 cs_type_2 cs_white_color cs_sticky_header">
+    <div class="cs_header_main position-relative">
+      <div class="container">
+        <div class="cs_main_header_in">
+          <div class="cs_main_header_left">
+            <a href="/" aria-label="Home page link"><img src="assets/image/logo.png" alt="Logo" /></a>
+          </div>
+          <div class="cs_main_header_center">
+            <div class="cs_nav">
+              <div class="cs_nav_list_wrap">
+                <div class="cs_nav_links_wrap">
+                  <ul class="cs_nav_list cs_mp_0">
+                    <li><a href="index.html" aria-label="Nav link">Home</a></li>
+                    <li><a href="about-us.html" aria-label="Nav link">About</a></li>
+                    <li><a href="rooms.html" aria-label="Nav link">Rooms</a></li>
+                  </ul>
+                  <ul class="cs_nav_list cs_mp_0">
+                    <li><a href="gallery.html" aria-label="Nav link">Gallery</a></li>
+                    <li><a href="blog.html" aria-label="Nav link">Blog</a></li>
+                    <li><a href="contact-us.html" aria-label="Nav link">Contact</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- End Header Section -->
+
+  <!-- Header Search Container (unchanged) -->
+  <div class="cs_header_search">
+    <div class="cs_header_search_in">
+      <div class="container">
+        <div class="cs_header_search_box">
+          <form action="#" class="cs_search_form position-relative">
+            <input type="text" name="search-text" placeholder="Search Rooms" autocomplete="search-text" />
+            <button class="cs_search_btn" type="submit">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_39_55762)">
+                  <path d="M23.7723 22.6943L17.5759 16.5969C19.1985 14.834 
+                  20.1955 12.5024 20.1955 9.93682C20.1947 4.44852 15.6742 0 
+                  10.0974 0C4.52055 0 0 4.44852 0 9.93682C0 15.4251 4.52055 19.8736 
+                  10.0974 19.8736C12.5069 19.8736 14.7169 19.0402 16.4529 17.6546L22.6733 
+                  23.776C22.9764 24.0746 23.4685 24.0746 23.7716 23.776C24.0754 23.4775 
+                  24.0754 22.9929 23.7723 22.6943ZM10.0974 18.3448C5.37878 18.3448 1.55362 
+                  14.5804 1.55362 9.93682C1.55362 5.29321 5.37878 1.52884 10.0974 1.52884C14.816 
+                  1.52884 18.6411 5.29321 18.6411 9.93682C18.6411 14.5804 14.816 18.3448 10.0974 18.3448Z" fill="currentColor" />
+                </g>
+                <defs>
+                  <clipPath id="clip0_39_55762"><rect width="24" height="24" fill="currentColor" /></clipPath>
+                </defs>
+              </svg>
+            </button>
+          </form>
+          <button class="cs_close" type="button"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="cs_sidenav_overlay"></div>
+  </div>
+  <!-- End Header Search Container -->
+
+  <!-- Page Heading Section -->
+  <section class="cs_page_header cs_style_1 cs_bg_filed position-relative" data-src="assets/img/article-img-5.jpg">
+    <div class="container">
+      <div class="cs_page_header_content cs_center_column position-relative z-2">
+        <ol class="breadcrumb cs_mb_30">
+          <li class="breadcrumb-item"><a aria-label="Back to home page link" href="/">Home</a></li>
+          <li class="breadcrumb-item active">Blog</li>
+        </ol>
+        <h2 class="cs_fs_180 cs_white_color text-center mb-0" data-aos="zoom-in">Blogs & Updates</h2>
+      </div>
+    </div>
+  </section>
+  <!-- End Page Heading Section -->
+
+  <!-- Blog Posts Section (No sidebar, 3-column grid) -->
+  <section>
+    <div class="cs_height_120 cs_height_lg_80"></div>
+    <div class="container">
+      <div class="cs_section_heading cs_style_1 text-center">
+        <p class="cs_section_subtitle cs_fs_24 cs_accent_color cs_mb_16 text-uppercase">UPDATE</p>
+        <h2 class="cs_section_title cs_fs_64 mb-0">Latest Articles</h2>
+      </div>
+
+      <div class="cs_posts_grid">
+        <!-- Article 1 -->
+        <article class="cs_post cs_style_1" data-aos="fade-up">
+          <div class="cs_post_thumbnail cs_zoom cs_mb_32 overflow-hidden">
+            <img src="assets/image/hb2.jpg" alt="10 Things to Do in Alappuzha" />
+          </div>
+          <div class="cs_post_content">
+            <div class="cs_post_meta cs_fs_16 cs_accent_color cs_normal cs_mb_8">TRAVEL TIPS & GUIDE</div>
+            <h3 class="cs_post_title" onclick="openModal('thingsToDoModal1')">10 Things to Do in Alappuzha</h3>
+            <p>Explore the top experiences and must-see places around Alappuzha while staying at KayalCove Resort.</p>
+           
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="cs_post cs_style_1" data-aos="fade-up" data-aos-delay="50">
+          <div class="cs_post_thumbnail cs_zoom cs_mb_32 overflow-hidden">
+            <img src="assets/image/kanji.jpeg" alt="Alappuzha Foods to Explore" />
+          </div>
+          <div class="cs_post_content">
+            <div class="cs_post_meta cs_fs_16 cs_accent_color cs_normal cs_mb_8">CULINARY</div>
+            <h3 class="cs_post_title" onclick="openModal('foodModal1')">Foods to Explore in Alappuzha at KayalCove</h3>
+            <p>Discover traditional Alappuzha flavors and dishes you can savor at KayalCove Resort.</p>
+            
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="cs_post cs_style_1" data-aos="fade-up" data-aos-delay="100">
+          <div class="cs_post_thumbnail cs_zoom cs_mb_32 overflow-hidden">
+            <img src="assets/image/vallamkali.jpg" alt="Vallakali Boat Race" />
+          </div>
+          <div class="cs_post_content">
+            <div class="cs_post_meta cs_fs_16 cs_accent_color cs_normal cs_mb_8">LOCAL ATTRACTIONS</div>
+            <h3 class="cs_post_title" onclick="openModal('boatRaceModal1')">Vallakali - The Thrilling Boat Race of Alappuzha</h3>
+            <p>Experience the excitement of Vallakali, the traditional snake boat race, a cultural highlight of Alappuzha.</p>
+           
+          </div>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="cs_post cs_style_1" data-aos="fade-up" data-aos-delay="150">
+          <div class="cs_post_thumbnail cs_zoom cs_mb_32 overflow-hidden">
+            <img src="assets/image/house boat.jpg" alt="Pathiramanal Island" />
+          </div>
+          <div class="cs_post_content">
+            <div class="cs_post_meta cs_fs_16 cs_accent_color cs_normal cs_mb_8">LOCAL ATTRACTIONS</div>
+            <h3 class="cs_post_title" onclick="openModal('pathiramanalModal')">Visit Pathiramanal Island</h3>
+            <p>A serene island known for its scenic beauty and migratory birds; ideal for nature lovers staying at KayalCove.</p>
+           
+          </div>
+        </article>
+
+        <!-- Article 5 -->
+        <article class="cs_post cs_style_1" data-aos="fade-up" data-aos-delay="200">
+          <div class="cs_post_thumbnail cs_zoom cs_mb_32 overflow-hidden">
+            <img src="assets/image/one.jpg" alt="Marari Beach" />
+          </div>
+          <div class="cs_post_content">
+            <div class="cs_post_meta cs_fs_16 cs_accent_color cs_normal cs_mb_8">LOCAL ATTRACTIONS</div>
+            <h3 class="cs_post_title" onclick="openModal('marariBeachModal')">Relax at Marari Beach</h3>
+            <p>Just a short ride from KayalCove, experience tranquility and sun-kissed sands at Marari Beach.</p>
+           
+          </div>
+        </article>
+
+        <!-- Article 6 -->
+        <article class="cs_post cs_style_1" data-aos="fade-up" data-aos-delay="250">
+          <div class="cs_post_thumbnail cs_zoom cs_mb_32 overflow-hidden">
+            <img src="assets/img/about-img-2.jpg" alt="Krishnapuram Palace" />
+          </div>
+          <div class="cs_post_content">
+            <div class="cs_post_meta cs_fs_16 cs_accent_color cs_normal cs_mb_8">LOCAL ATTRACTIONS</div>
+            <h3 class="cs_post_title" onclick="openModal('krishnapuramModal')">Visit Krishnapuram Palace</h3>
+            <p>Discover history and art at the famed Krishnapuram Palace, a heritage site near KayalCove.</p>
+           
+          </div>
+        </article>
+
+        <!-- Article 7 -->
+        <article class="cs_post cs_style_1" data-aos="fade-up" data-aos-delay="300">
+          <div class="cs_post_thumbnail cs_zoom cs_mb_32 overflow-hidden">
+            <img src="assets/img/post-img-1.jpg" alt="Wedding Services" />
+          </div>
+          <div class="cs_post_content">
+            <div class="cs_post_meta cs_fs_16 cs_accent_color cs_normal cs_mb_8">EVENTS & TIPS</div>
+            <h3 class="cs_post_title" onclick="openModal('weddingModal')">Plan Your Wedding at KayalCove</h3>
+            <p>Make your special day memorable with our wedding planning services and picturesque venues.</p>
+           
+          </div>
+        </article>
+
+        <!-- Article 8 -->
+        <article class="cs_post cs_style_1" data-aos="fade-up" data-aos-delay="350">
+          <div class="cs_post_thumbnail cs_zoom cs_mb_32 overflow-hidden">
+            <img src="assets/img/post-img-2.jpg" alt="Yoga and Wellness" />
+          </div>
+          <div class="cs_post_content">
+            <div class="cs_post_meta cs_fs_16 cs_accent_color cs_normal cs_mb_8">WELLNESS & SELFCARE</div>
+            <h3 class="cs_post_title" onclick="openModal('yogaModal')">Yoga & Wellness at KayalCove</h3>
+            <p>Relax your body and mind with our expert-guided yoga sessions and wellness programs.</p>
+            
+          </div>
+        </article>
+
+        <!-- Article 9 -->
+        <article class="cs_post cs_style_1" data-aos="fade-up" data-aos-delay="400">
+          <div class="cs_post_thumbnail cs_zoom cs_mb_32 overflow-hidden">
+            <img src="assets/image/house boat.jpg" alt="Local Markets" />
+          </div>
+          <div class="cs_post_content">
+            <div class="cs_post_meta cs_fs_16 cs_accent_color cs_normal cs_mb_8">LIFESTYLE</div>
+            <h3 class="cs_post_title" onclick="openModal('marketModal')">Shopping at Local Markets</h3>
+            <p>Discover authentic handicrafts, spices, and souvenirs at Alappuzha's vibrant local markets.</p>
+           
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="cs_height_120 cs_height_lg_80"></div>
+  </section>
+
+  <!-- Popup Modals -->
+
+  <!-- Modal 1 - 10 Things to Do -->
+  <div id="thingsToDoModal1" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle1" tabindex="-1">
+    <div class="modal-content" tabindex="0">
+      <button class="modal-close-btn" aria-label="Close modal" onclick="closeModal('thingsToDoModal1')">&times;</button>
+      <h2 id="modalTitle1">10 Things to Do in Alappuzha</h2>
+      <ul>
+        <li>Visit the Alappuzha Beach</li>
+        <li>Enjoy a Backwater Houseboat Tour</li>
+        <li>Explore the Pathiramanal Island</li>
+        <li>Take part in the Vallakali Boat Race</li>
+        <li>Visit the Ambalapuzha Sri Krishna Temple</li>
+        <li>Relax at Marari Beach</li>
+        <li>Shop at the Local Markets</li>
+        <li>Visit the Krishnapuram Palace and Museum</li>
+        <li>Enjoy local cuisine at KayalCove Resort</li>
+        <li>Take a bike ride along the scenic backwaters</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Modal 2 - Foods to Explore -->
+  <div id="foodModal1" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle2" tabindex="-1">
+    <div class="modal-content" tabindex="0">
+      <button class="modal-close-btn" aria-label="Close modal" onclick="closeModal('foodModal1')">&times;</button>
+      <h2 id="modalTitle2">Foods to Explore in Alappuzha at KayalCove</h2>
+      <p>
+        Experience authentic Alappuzha flavors at KayalCove Resort's restaurants. Delight in fresh seafood delicacies like Karimeen Pollichathu (Pearl Spot fish wrapped in banana leaf), traditional Kerala Sadya meals served on banana leaves, Appam with Stew, and delicious local sweets like Ada Pradhaman.
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal 3 - Vallakali Boat Race -->
+  <div id="boatRaceModal1" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle3" tabindex="-1">
+    <div class="modal-content" tabindex="0">
+      <button class="modal-close-btn" aria-label="Close modal" onclick="closeModal('boatRaceModal1')">&times;</button>
+      <h2 id="modalTitle3">Vallakali - The Thrilling Boat Race of Alappuzha</h2>
+      <p>
+        Vallakali, also called the Snake Boat Race, is the spectacular traditional boat race held every year in Alappuzha during the Onam festival. Experience the excitement of long snake-like boats, rowed by over 100 oarsmen in rhythm, competing fiercely on the backwaters. It's a cultural and sporting highlight celebrated by locals and visitors alike.
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal 4 - Pathiramanal Island -->
+  <div id="pathiramanalModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle4" tabindex="-1">
+    <div class="modal-content" tabindex="0">
+      <button class="modal-close-btn" aria-label="Close modal" onclick="closeModal('pathiramanalModal')">&times;</button>
+      <h2 id="modalTitle4">Visit Pathiramanal Island</h2>
+      <p>Pathiramanal is a beautiful island on Vembanad Lake, known for its lush greenery and as a destination for bird watchers. Take a boat trip and experience this serene getaway near KayalCove.</p>
+    </div>
+  </div>
+
+  <!-- Modal 5 - Marari Beach -->
+  <div id="marariBeachModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle5" tabindex="-1">
+    <div class="modal-content" tabindex="0">
+      <button class="modal-close-btn" aria-label="Close modal" onclick="closeModal('marariBeachModal')">&times;</button>
+      <h2 id="modalTitle5">Relax at Marari Beach</h2>
+      <p>Marari Beach offers pristine sands and calm waters perfect for relaxation. It is ideal for guests hoping to experience a quiet beach day outside of the resort.</p>
+    </div>
+  </div>
+
+  <!-- Modal 6 - Krishnapuram Palace -->
+  <div id="krishnapuramModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle6" tabindex="-1">
+    <div class="modal-content" tabindex="0">
+      <button class="modal-close-btn" aria-label="Close modal" onclick="closeModal('krishnapuramModal')">&times;</button>
+      <h2 id="modalTitle6">Visit Krishnapuram Palace</h2>
+      <p>The historic Krishnapuram Palace showcases traditional Kerala architecture and houses antique art and murals. A cultural highlight for visitors visiting the KayalCove area.</p>
+    </div>
+  </div>
+
+  <!-- Modal 7 - Wedding Services -->
+  <div id="weddingModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle7" tabindex="-1">
+    <div class="modal-content" tabindex="0">
+      <button class="modal-close-btn" aria-label="Close modal" onclick="closeModal('weddingModal')">&times;</button>
+      <h2 id="modalTitle7">Plan Your Wedding at KayalCove</h2>
+      <p>KayalCove offers stunning venues and expert event management to ensure your wedding day is perfect. Customized packages and beautiful backdrops near Alappuzha's scenic waters.</p>
+    </div>
+  </div>
+
+  <!-- Modal 8 - Yoga and Wellness -->
+  <div id="yogaModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle8" tabindex="-1">
+    <div class="modal-content" tabindex="0">
+      <button class="modal-close-btn" aria-label="Close modal" onclick="closeModal('yogaModal')">&times;</button>
+      <h2 id="modalTitle8">Yoga & Wellness at KayalCove</h2>
+      <p>Participate in rejuvenating yoga classes and wellness programs designed to harmonize mind and body during your stay.</p>
+    </div>
+  </div>
+
+  <!-- Modal 9 - Local Markets -->
+  <div id="marketModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle9" tabindex="-1">
+    <div class="modal-content" tabindex="0">
+      <button class="modal-close-btn" aria-label="Close modal" onclick="closeModal('marketModal')">&times;</button>
+      <h2 id="modalTitle9">Shopping at Local Markets</h2>
+      <p>Explore vibrant local markets in Alappuzha offering handicrafts, spices, and souvenirs. A perfect way to take home memories and gifts.</p>
+    </div>
+  </div>
+
+
+  <!-- Footer Section (unchanged) -->
+  <footer class="modern-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <img src="/assets/image/logo.png" alt="KayalCove Logo" />
+            </div>
+            <p class="footer-description">
+              Experience luxury and tranquility at KayalCove Residency. Nestled on the pristine shores of Alapuzha, we offer an unforgettable escape with world-class amenities and breathtaking ocean views.
+            </p>
+            <div class="contact-info">
+              <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>123 Ocean Drive, Alapuzha</span></div>
+              <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:1234567890">(123) 456-7890</a></div>
+              <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:info@kayalcove.com">info@kayalcove.com</a></div>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="rooms.html">Our Rooms</a></li>
+              <li><a href="about-us.html">About Us</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="contact-us.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="social-section">
+            <h3>Stay Connected</h3>
+            <div class="social-buttons">
+              <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-btn" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+              <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div class="copyright">© <span id="current-year">2025</span> KayalCove. All rights reserved.</div>
+          <ul class="footer-bottom-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top Button (unchanged) -->
+  <button type="button" class="cs_scrollup" id="scrollToTopBtn" aria-label="Scroll to top">
+    <svg style="width: 100%; height: 100%" viewBox="0 0 48 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M23.9999 33.0001C24.3835 33.0001 24.7675 32.8535 25.0604
+      32.5606L40.0604 17.5606C40.6465 16.9745 40.6465 16.0253 40.0604
+      15.4396C39.4743 14.8538 38.5252 14.8535 37.9394 15.4396L23.9999
+      29.3791L10.0604 15.4396C9.47428 14.8535 8.52515 14.8535 7.9394
+      15.4396C7.35365 16.0257 7.35328 16.9748 7.9394 17.5606L22.9394
+      32.5606C23.2323 32.8535 23.6163 33.0001 23.9999 33.0001Z" fill="currentColor" />
+    </svg>
+  </button>
+
+  <!-- JS Scripts -->
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/slick.min.js"></script>
+  <script src="assets/js/aos.min.js"></script>
+  <script src="assets/js/moment.min.js"></script>
+  <script src="assets/js/datepicker.min.js"></script>
+  <script src="assets/js/odometer.min.js"></script>
+  <script src="assets/js/lightgallery.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    // Initialize AOS animations
+    AOS.init();
+
+    // Scroll to top button functionality
+    const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        scrollToTopBtn.style.display = "block";
+      } else {
+        scrollToTopBtn.style.display = "none";
+      }
+    });
+    scrollToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Update current year in footer copyright dynamically
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+
+    // Modal open and close functions
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.style.display = "flex";
+        modal.querySelector(".modal-content").focus();
+        document.body.style.overflow = "hidden"; // prevent background scroll
+      }
+    }
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.style.display = "none";
+        document.body.style.overflow = ""; // restore scroll
+      }
+    }
+    // Close modal if clicking outside content
+    window.onclick = function (event) {
+      document.querySelectorAll(".modal-overlay").forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = "none";
+          document.body.style.overflow = "";
+        }
+      });
+    };
+
+    // Close modal on ESC key
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".modal-overlay").forEach(modal => {
+          if (modal.style.display === "flex") {
+            modal.style.display = "none";
+            document.body.style.overflow = "";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

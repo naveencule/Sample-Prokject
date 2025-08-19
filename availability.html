@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book your stay at KayalCove - Premium Resort Experience">
+    <meta name="author" content="KayalCove">
+    <!-- Favicon -->
+    <link rel="icon" href="assets/img/favicon.png">
+    <!-- All CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/slick.min.css">
+    <link rel="stylesheet" href="assets/css/aos.min.css">
+    <link rel="stylesheet" href="assets/css/datepicker.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/lightgallery.min.css">
+    <link rel="stylesheet" href="assets/css/odometer.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Site Title -->
+    <title>KayalCove - Book Your Stay</title>
+    
+    <style>
+      
+      .booking-hero {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), 
+url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23ffffff;stop-opacity:0.8"/><stop offset="100%" style="stop-color:%23f0f0f0;stop-opacity:0.9"/></linearGradient></defs><rect width="1200" height="600" fill="url(%23grad1)"/></svg>');
+
+        background-size: cover;
+        background-position: center;
+        padding: 120px 0 80px;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .booking-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></circle><circle cx="90" cy="20" r="1" fill="rgba(255,255,255,0.1)"><animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/></circle><circle cx="30" cy="80" r="1" fill="rgba(255,255,255,0.1)"><animate attributeName="opacity" values="0;1;0" dur="5s" repeatCount="indefinite"/></circle></svg>') repeat;
+        animation: float 20s ease-in-out infinite;
+      }
+      
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+      
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+      
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        animation: fadeInUp 1s ease-out;
+        color: #49C4D4;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        animation: fadeInUp 1s ease-out 0.2s both;
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .booking-container {
+        max-width: 1200px;
+        margin: -60px auto 0;
+        padding: 0 20px;
+        position: relative;
+        z-index: 10;
+      }
+      
+      .booking-form-wrapper {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        padding: 50px;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        border: 1px solid rgba(255,255,255,0.2);
+        animation: slideInUp 0.8s ease-out;
+      }
+      
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .form-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      
+      .form-title {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+      
+      .form-subtitle {
+        font-size: 1.1rem;
+        color: #7f8c8d;
+        margin-bottom: 30px;
+      }
+      
+      .progress-bar {
+        height: 6px;
+        background: linear-gradient(90deg, #49C4D4, #667eea);
+        border-radius: 3px;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .progress-bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        animation: shimmer 2s infinite;
+      }
+      
+      @keyframes shimmer {
+        0% { left: -100%; }
+        100% { left: 100%; }
+      }
+      
+      .booking-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+      
+      .form-group {
+        position: relative;
+      }
+      
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+      
+      .form-input, .form-select, .form-textarea {
+        width: 100%;
+        padding: 18px 20px;
+        border: 2px solid #e0e6ed;
+        border-radius: 15px;
+        font-size: 1rem;
+        background: white;
+        transition: all 0.3s ease;
+        outline: none;
+        font-family: inherit;
+      }
+      
+      .form-textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      
+      .form-input:focus, .form-select:focus, .form-textarea:focus {
+        border-color: #49C4D4;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(73, 196, 212, 0.15);
+      }
+      
+      .form-label {
+        position: absolute;
+        top: 18px;
+        left: 20px;
+        color: #7f8c8d;
+        transition: all 0.3s ease;
+        pointer-events: none;
+        font-weight: 500;
+      }
+      
+      .form-input:focus + .form-label,
+      .form-input:not(:placeholder-shown) + .form-label,
+      .form-textarea:focus + .form-label,
+      .form-textarea:not(:placeholder-shown) + .form-label {
+        top: -10px;
+        left: 15px;
+        font-size: 0.8rem;
+        color: #49C4D4;
+        background: white;
+        padding: 0 8px;
+        border-radius: 10px;
+      }
+      
+      .form-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #bdc3c7;
+        transition: color 0.3s ease;
+      }
+      
+      .form-input:focus ~ .form-icon {
+        color: #49C4D4;
+      }
+      
+      .date-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      
+      .guest-selector {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+      }
+      
+      .room-types {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 10px;
+      }
+      
+      .room-option {
+        position: relative;
+      }
+      
+      .room-card {
+        padding: 25px;
+        border: 2px solid #e0e6ed;
+        border-radius: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: white;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .room-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(73, 196, 212, 0.1), transparent);
+        transition: left 0.5s ease;
+      }
+      
+      .room-card:hover::before {
+        left: 100%;
+      }
+      
+      .room-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(73, 196, 212, 0.15);
+        border-color: #49C4D4;
+      }
+      
+      .room-option input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+      }
+      
+      .room-option input[type="radio"]:checked + .room-card {
+        border-color: #49C4D4;
+        background: linear-gradient(135deg, #49C4D4, #667eea);
+        color: white;
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(73, 196, 212, 0.3);
+      }
+      
+      .room-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: #49C4D4;
+        transition: color 0.3s ease;
+      }
+      
+      .room-option input[type="radio"]:checked + .room-card .room-icon {
+        color: white;
+      }
+      
+      .room-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      
+      .room-price {
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+      
+      .submit-btn {
+        grid-column: 1 / -1;
+        background: linear-gradient(135deg, #49C4D4, #667eea);
+        color: white;
+        border: none;
+        padding: 20px 40px;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 20px;
+      }
+      
+      .submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s ease;
+      }
+      
+      .submit-btn:hover::before {
+        left: 100%;
+      }
+      
+      .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(73, 196, 212, 0.4);
+      }
+      
+      .submit-btn:active {
+        transform: translateY(0);
+      }
+      
+      /* Success Modal */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        backdrop-filter: blur(5px);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        animation: fadeIn 0.3s ease;
+      }
+      
+      .modal-overlay.show {
+        display: flex;
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      .success-modal {
+        background: white;
+        border-radius: 25px;
+        padding: 50px;
+        text-align: center;
+        max-width: 500px;
+        width: 90%;
+        position: relative;
+        animation: modalSlide 0.4s ease;
+      }
+      
+      @keyframes modalSlide {
+        from {
+          opacity: 0;
+          transform: translateY(-50px) scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      
+      .success-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        color: white;
+        font-size: 2rem;
+        animation: pulse 2s infinite;
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+      
+      .success-title {
+        font-size: 1.8rem;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+      
+      .success-message {
+        color: #7f8c8d;
+        margin-bottom: 30px;
+        line-height: 1.6;
+      }
+      
+      .modal-btn {
+        background: linear-gradient(135deg, #49C4D4, #667eea);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .modal-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(73, 196, 212, 0.3);
+      }
+      
+    
+      
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+        
+        .booking-form-wrapper {
+          padding: 30px 20px;
+          margin: -40px 20px 0;
+        }
+        
+        .booking-form {
+          grid-template-columns: 1fr;
+        }
+        
+        .date-group {
+          grid-template-columns: 1fr;
+        }
+        
+        .room-types {
+          grid-template-columns: 1fr;
+        }
+      }
+      
+      
+      
+      .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      
+      .contact-item i {
+        margin-right: 15px;
+        color: #49C4D4;
+        width: 20px;
+      }
+      
+      .contact-item a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+      
+      .contact-item a:hover {
+        color: #49C4D4;
+      }
+      
+
+      
+      .social-buttons {
+        display: flex;
+        gap: 15px;
+      }
+      
+      .social-btn {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      
+      .social-btn:hover {
+        background: #49C4D4;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(73, 196, 212, 0.3);
+      }
+      
+      
+      
+      
+    </style>
+  </head>
+  <body>
+    <!-- Start Preloader -->
+    <div class="cs_preloader cs_center">
+      <div class="cs_preloader_in cs_center_column text-center">
+        <img src="assets/image/logo.png" alt="KayalCove Logo" style="width:300px; height:auto; filter: brightness(1.3) contrast(1.2) saturate(1.3);">
+        <h3 class="cs_loading_text cs_fs_24 text-uppercase mb-0" style="color: #49C4D4; margin-top: 15px;">Loading...</h3>
+      </div>
+    </div>
+    
+    <!-- Header Section -->
+    <header class="cs_site_header cs_style_1 cs_type_2 cs_white_color cs_sticky_header">
+      <div class="cs_header_main position-relative">
+        <div class="container">
+          <div class="cs_main_header_in">
+            <div class="cs_main_header_left">
+              <a href="/" aria-label="Home page link">
+                <img src="assets/image/logo.png" alt="Logo">
+              </a>
+            </div>
+            <div class="cs_main_header_center">
+              <div class="cs_nav">
+                <div class="cs_nav_list_wrap">
+                  <div class="cs_nav_links_wrap">
+                    <ul class="cs_nav_list cs_mp_0">
+                      <li><a href="index.html" aria-label="Nav link">Home</a></li>
+                      <li><a href="about-us.html" aria-label="Nav link">About</a></li>
+                      <li><a href="rooms.html" aria-label="Nav link">Rooms</a></li>
+                    </ul>
+                    <ul class="cs_nav_list cs_mp_0">
+                      <li><a href="gallery.html" aria-label="Nav link">Gallery</a></li>
+                      <li><a href="blog.html" aria-label="Nav link">Blog</a></li>
+                      <li><a href="contact-us.html" aria-label="Nav link">Contact</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="booking-hero">
+        <div class="hero-content">
+          <h1 class="hero-title">Book Your Dream Stay</h1>
+          <p class="hero-subtitle">Experience luxury and tranquility at KayalCove Residency</p>
+        </div>
+      </section>
+
+      <!-- Booking Form Section -->
+      <section class="booking-container">
+        <div class="booking-form-wrapper">
+          <div class="form-header">
+            <h2 class="form-title">Reserve Your Room</h2>
+            <p class="form-subtitle">Fill in your details and let us create the perfect getaway for you</p>
+            <div class="progress-bar"></div>
+          </div>
+
+          <form class="booking-form" id="bookingForm">
+            <!-- Personal Information -->
+            <div class="form-group">
+              <input type="text" class="form-input" id="fullName" placeholder=" " required>
+              <label class="form-label" for="fullName">Full Name</label>
+              <i class="fas fa-user form-icon"></i>
+            </div>
+
+            <div class="form-group">
+              <input type="email" class="form-input" id="email" placeholder=" " required>
+              <label class="form-label" for="email">Email Address</label>
+              <i class="fas fa-envelope form-icon"></i>
+            </div>
+
+            <div class="form-group">
+              <input type="text" class="form-input" id="phone" placeholder=" " required>
+              <label class="form-label" for="phone">Phone Number</label>
+              <i class="fas fa-phone form-icon"></i>
+            </div>
+
+            <div class="form-group">
+              <input type="text" class="form-input" id="address" placeholder=" ">
+              <label class="form-label" for="address">Address (Optional)</label>
+              <i class="fas fa-map-marker-alt form-icon"></i>
+            </div>
+
+            <!-- Booking Details -->
+            <div class="form-group full-width">
+              <h3 style="margin-bottom: 20px; color: #2c3e50; font-size: 1.3rem;">Booking Details</h3>
+              <div class="date-group">
+                <div style="position: relative;">
+                  <input type="date" class="form-input" id="checkin" required>
+                  <label class="form-label" for="checkin" style="top: -10px; left: 15px; font-size: 0.8rem; background: white; padding: 0 8px;">Check-in Date</label>
+                </div>
+                <div style="position: relative;">
+                  <input type="date" class="form-input" id="checkout" required>
+                  <label class="form-label" for="checkout" style="top: -10px; left: 15px; font-size: 0.8rem; background: white; padding: 0 8px;">Check-out Date</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <h4 style="margin-bottom: 15px; color: #2c3e50;">Number of Guests</h4>
+              <div class="guest-selector">
+                <div style="position: relative;">
+                  <select class="form-select" id="adults" required>
+                    <option value="">Adults</option>
+                    <option value="1">1 Adult</option>
+                    <option value="2">2 Adults</option>
+                    <option value="3">3 Adults</option>
+                    <option value="4">4 Adults</option>
+                    <option value="5">5+ Adults</option>
+                  </select>
+                </div>
+                <div style="position: relative;">
+                  <select class="form-select" id="children">
+                    <option value="0">No Children</option>
+                    <option value="1">1 Child</option>
+                    <option value="2">2 Children</option>
+                    <option value="3">3 Children</option>
+                    <option value="4">4+ Children</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+          
+
+            <!-- Special Requests -->
+            <div class="form-group full-width">
+              <textarea class="form-textarea" id="specialRequests" placeholder=" " rows="4"></textarea>
+              <label class="form-label" for="specialRequests">Special Requests (Optional)</label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">
+              <i class="fas fa-paper-plane" style="margin-right: 10px;"></i>
+              Book Now
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+      <div class="success-modal">
+        <div class="success-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <h3 class="success-title">Booking Confirmed!</h3>
+        <p class="success-message">
+          Thank you for choosing KayalCove Residency! Your booking request has been received and sent to our team. 
+          We will contact you within 24 hours to confirm your reservation and provide payment details.
+        </p>
+        <button class="modal-btn" onclick="closeModal()">Continue Browsing</button>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+ <footer class="modern-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-grid">
+                    <!-- Brand Section -->
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <img src="/assets/image/logo.png" alt="KayalCove Logo">
+                        </div>
+                        <p class="footer-description">
+                            Experience luxury and tranquility at KayalCove Residency. Nestled on the pristine shores of Breezie Island, we offer an unforgettable escape with world-class amenities and breathtaking ocean views.
+                        </p>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>123 Ocean Drive, Breezie Island</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <a href="tel:1234567890">(123) 456-7890</a>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:info@kayalcove.com">info@kayalcove.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="rooms.html">Our Rooms</a></li>
+                            <li><a href="about-us.html">About Us</a></li>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="contact-us.html">Contact</a></li>
+                        </ul>
+                    </div>
+
+
+
+                    <!-- Social & Newsletter -->
+                    <div class="social-section">
+                        <h3>Stay Connected</h3>
+                        <div class="social-buttons">
+                            <a href="#" class="social-btn" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                          
+                            <a href="#" class="social-btn" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-btn" aria-label="Pinterest">
+                                <i class="fab fa-pinterest-p"></i>
+                            </a>
+                            <a href="#" class="social-btn" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        © <span id="current-year">2025</span> KayalCove. All rights reserved.
+                    </div>
+                    <ul class="footer-bottom-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Top Button -->
+    <button type="button" class="cs_scrollup" id="scrollToTopBtn">
+      <svg style="width: 100%; height: 100%;" viewBox="0 0 48 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M23.9999 33.0001C24.3835 33.0001 24.7675 32.8535 25.0604 32.5606L40.0604 17.5606C40.6465 16.9745 40.6465 16.0253 40.0604 15.4396C39.4743 14.8538 38.5252 14.8535 37.9394 15.4396L23.9999 29.3791L10.0604 15.4396C9.47428 14.8535 8.52515 14.8535 7.9394 15.4396C7.35365 16.0257 7.35328 16.9748 7.9394 17.5606L22.9394 32.5606C23.2323 32.8535 23.6163 33.0001 23.9999 33.0001Z" fill="currentColor"></path>
+      </svg>
+    </button>
+
+    <!-- Scripts -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+    <script src="assets/js/aos.min.js"></script>
+    <script src="assets/js/moment.min.js"></script>
+    <script src="assets/js/datepicker.min.js"></script>
+    <script src="assets/js/odometer.min.js"></script>
+    <script src="assets/js/lightgallery.min.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script>
+      // Set minimum date to today
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('checkin').setAttribute('min', today);
+      document.getElementById('checkout').setAttribute('min', today);
+
+      // Update checkout minimum date based on checkin
+      document.getElementById('checkin').addEventListener('change', function() {
+        const checkinDate = this.value;
+        document.getElementById('checkout').setAttribute('min', checkinDate);
+      });
+
+      // Form submission
+      document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Collect form data
+        const formData = {
+          fullName: document.getElementById('fullName').value,
+          email: document.getElementById('email').value,
+          phone: document.getElementById('phone').value,
+          address: document.getElementById('address').value,
+          checkin: document.getElementById('checkin').value,
+          checkout: document.getElementById('checkout').value,
+          adults: document.getElementById('adults').value,
+          children: document.getElementById('children').value,
+          roomType: document.querySelector('input[name="roomType"]:checked')?.value,
+          specialRequests: document.getElementById('specialRequests').value
+        };
+
+        // Simulate sending email to admin
+        console.log('Booking details sent to admin:', formData);
+        
+        // Show success modal
+        document.getElementById('successModal').classList.add('show');
+        
+        // Reset form
+        this.reset();
+      });
+
+      // Close modal function
+      function closeModal() {
+        document.getElementById('successModal').classList.remove('show');
+      }
+
+      // Close modal when clicking outside
+      document.getElementById('successModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeModal();
+        }
+      });
+
+      // Add loading animation to preloader
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          document.querySelector('.cs_preloader').style.display = 'none';
+        }, 1000);
+      });
+
+      // Scroll to top functionality
+      const scrollTopBtn = document.getElementById('scrollToTopBtn');
+      
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+          scrollTopBtn.style.display = 'block';
+        } else {
+          scrollTopBtn.style.display = 'none';
+        }
+      });
+
+      scrollTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Add smooth scrolling for better UX
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Add form validation feedback
+      const inputs = document.querySelectorAll('.form-input, .form-select, .form-textarea');
+      inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          if (this.value.trim() === '' && this.hasAttribute('required')) {
+            this.style.borderColor = '#e74c3c';
+          } else {
+            this.style.borderColor = '#27ae60';
+          }
+        });
+
+        input.addEventListener('focus', function() {
+          this.style.borderColor = '#49C4D4';
+        });
+      });
+
+      // Add real-time email validation
+      document.getElementById('email').addEventListener('input', function() {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (this.value && !emailRegex.test(this.value)) {
+          this.style.borderColor = '#e74c3c';
+        } else if (this.value) {
+          this.style.borderColor = '#27ae60';
+        }
+      });
+
+      // Add phone number formatting
+      document.getElementById('phone').addEventListener('input', function() {
+        let value = this.value.replace(/\D/g, '');
+        if (value.length >= 6) {
+          value = value.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+        } else if (value.length >= 3) {
+          value = value.replace(/(\d{3})(\d{3})/, '($1) $2');
+        }
+        this.value = value;
+      });
+
+      // Add animation on scroll for form elements
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.form-group').forEach(group => {
+        observer.observe(group);
+      });
+    </script>
+  </body>
+</html>
